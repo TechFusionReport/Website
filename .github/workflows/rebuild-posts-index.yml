@@ -56,6 +56,9 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
           fetch-depth: 1
+          # Main requires PRs. Only deploy keys can bypass that rule to push the index commit.
+          # With an empty secret, checkout uses the default token.
+          ssh-key: ${{ secrets.INDEX_DEPLOY_KEY }}
 
       - uses: actions/setup-python@v5
         with:
